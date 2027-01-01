@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>聚理斗母宫三十周年纪念特刊</title>
     <script>
-        // 自动注入完整插件样式表，防止链接被截断
         var cdn = "https://cdn." + "jsdelivr.net/npm/";
         var dfPath = cdn + "@dearhive/dearflip-jquery-flipbook@1.7.3/dflip/";
         document.write('<link href="' + dfPath + 'css/dflip.min.css" rel="stylesheet" type="text/css">');
@@ -56,7 +55,6 @@
     <div id="flipbookContainer"></div>
 
     <script>
-        // 自动注入 jQuery 与翻页脚本
         document.write('<script src="' + cdn + 'jquery@3.6.0/dist/jquery.min.js"><\/script>');
         document.write('<script src="' + dfPath + 'js/dflip.min.js"><\/script>');
     </script>
@@ -65,7 +63,8 @@
             var options = {
                 height: '100%',
                 duration: 800,
-                backgroundColor: "#2c2c2c"
+                backgroundColor: "#2c2c2c",
+                webgl: false
             };
             $("#flipbookContainer").flipBook("book.pdf", options);
         };
