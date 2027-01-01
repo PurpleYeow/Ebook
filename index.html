@@ -23,11 +23,8 @@
         #flipbookContainer {
             width: 100%;
             height: 100vh;
-            height: 100dvh; /* 适配手机浏览器底部工具栏高度 */
+            height: 100dvh;
             background: transparent !important;
-        }
-        .df-book-wrapper {
-            filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.75));
         }
         #musicBtn {
             position: fixed;
@@ -66,26 +63,24 @@
     </script>
     <script>
         window.onload = function () {
-            // 自动检测是否为手机或竖屏设备
             var isMobile = window.innerWidth <= 768;
 
             var options = {
                 height: '100%',
-                duration: 850,
+                duration: 900,
                 backgroundColor: "transparent",
-                webgl: false,
-                hard: "cover",
-                // 手机端强制单页铺满屏幕，电脑端保持双页摊开
-                pageMode: isMobile ? 1 : 2,
+                webgl: true,                  // 开启全真 3D 纸张弯曲卷角翻页效果
+                webglShadow: true,            // 开启真实书页折痕与翻页动态阴影
+                hard: "cover",                // 仅封面与封底为硬壳，内页全部为柔软真纸质感
+                pageMode: isMobile ? 1 : 2,   // 手机单页铺满屏幕，电脑双页精装摊开
                 singlePageMode: 1,
-                // 手机端缩小四周留白，让书页尽量大
                 paddingTop: isMobile ? 10 : 25,
                 paddingBottom: isMobile ? 45 : 35,
                 paddingLeft: isMobile ? 5 : 20,
                 paddingRight: isMobile ? 5 : 20,
-                soundEnable: true,
+                soundEnable: true,            // 每一页翻动都带有纸张沙沙声
                 enableDownload: false,
-                maxTextureSize: 1600,
+                maxTextureSize: 1600,         // 限制单页显存，防止手机翻页卡顿或白屏
                 autoEnableOutline: false
             };
             $("#flipbookContainer").flipBook("book.pdf", options);
